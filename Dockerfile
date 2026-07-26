@@ -1,4 +1,4 @@
-# Bazowy obraz Ubuntu 24.04 LTS
+# Base Ubuntu 24.04 LTS image
 FROM ubuntu:24.04
 
 LABEL maintainer="Taylor Otwell"
@@ -7,17 +7,17 @@ ARG NODE_VERSION=24
 ARG MYSQL_CLIENT="mysql-client"
 ARG POSTGRES_VERSION=18
 
-# Zabezpieczenie przed pytaniami debconf podczas instalacji
+# Prevent debconf prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 ENV LANG=C.UTF-8
 
 WORKDIR /var/www/html
 
-# Ustawienie strefy czasowej
+# Set timezone
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-# Instalacja podstawowych zależności, PHP 8.5 (PPA ondrej/php), Nginx oraz Node.js
+# Install basic dependencies, PHP 8.5 (PPA ondrej/php), Nginx, and Node.js
 RUN apt-get update && apt-get install -y \
     gnupg \
     gosu \
@@ -79,16 +79,16 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# Kopiowanie kodu aplikacji Laravel
+# Copy Laravel application code
 COPY . /var/www/html
 
-# Instalacja zależności Composer
+# Install Composer dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction || true
 
-# Ustawienie uprawnień dla Nginx / PHP-FPM (www-data)
+# Set permissions for Nginx / PHP-FPM (www-data)
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache || true
 
-# Konfiguracja Nginx dla PHP 8.5 FPM
+# Nginx configuration for PHP 8.5 FPM
 RUN echo 'server {\n\
     listen 80;\n\
     index index.php index.html;\n\
@@ -104,9 +104,9 @@ RUN echo 'server {\n\
     }\n\
 }' > /etc/nginx/sites-available/default
 
-# Otwarcie portu 80 kontenera
+# Expose container port 80
 EXPOSE 80
 
-# Uruchomienie PHP-FPM i Nginx
+# Start PHP-FPM and Nginx
 CMD service php8.5-fpm start && nginx -g 'daemon off;'
 

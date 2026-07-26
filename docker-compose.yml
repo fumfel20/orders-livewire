@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Container 1 - Host port 8080 mapped to container port 80
+  app_node1:
+    image: ${ECR_REPOSITORY_URL}:latest
+    restart: always
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+
+  # Container 2 - Host port 8081 mapped to container port 80
+  app_node2:
+    image: ${ECR_REPOSITORY_URL}:latest
+    restart: always
+    ports:
+      - "8081:80"
+    env_file:
+      - .env
+
+
