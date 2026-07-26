@@ -82,8 +82,9 @@ RUN apt-get update && apt-get install -y \
 # Copy Laravel application code
 COPY . /var/www/html
 
-# Install Composer dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction || true
+# Build Vite frontend assets & install Composer dependencies
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN npm install && npm run build
 
 # Set permissions for Nginx / PHP-FPM (www-data)
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache || true
