@@ -19,7 +19,7 @@ class OrderFactory extends Factory
     {
         return [
             'status_id' => OrderStatus::inRandomOrder()->first()?->id ?? 1,
-            'delivery_date' => $this->faker->dateTimeBetween('2025-01-01', '2026-12-31')->format('Y-m-d'),
+            'delivery_date' => date('Y-m-d', strtotime('+' . rand(1, 365) . ' days')),
         ];
     }
 }

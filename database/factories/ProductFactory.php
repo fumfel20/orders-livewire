@@ -18,12 +18,12 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'product_code' => $this->faker->unique()->bothify('PROD-####-??'),
-            'product_description' => $this->faker->sentence(3),
-            'length' => $this->faker->numberBetween(10, 500),
-            'width' => $this->faker->numberBetween(10, 500),
-            'height' => $this->faker->numberBetween(10, 500),
-            'price' => $this->faker->numberBetween(100, 100000),
+            'product_code' => 'PROD-' . rand(1000, 9999) . '-' . strtoupper(\Illuminate\Support\Str::random(3)),
+            'product_description' => 'Sample Product ' . \Illuminate\Support\Str::random(8),
+            'length' => rand(10, 500),
+            'width' => rand(10, 500),
+            'height' => rand(10, 500),
+            'price' => rand(100, 100000),
             'product_type_id' => ProductType::inRandomOrder()->first()?->id ?? 1,
             'created_at' => now(),
             'updated_at' => now(),
